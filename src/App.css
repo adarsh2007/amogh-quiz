@@ -1,0 +1,32 @@
+.app {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.web-lines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(45deg, transparent 48%, rgba(226, 54, 54, 0.03) 49%, rgba(226, 54, 54, 0.03) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(44, 94, 168, 0.03) 49%, rgba(44, 94, 168, 0.03) 51%, transparent 52%);
+  background-size: 60px 60px;
+}
+
+.halftone-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 4px 4px;
+}

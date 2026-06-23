@@ -1,0 +1,304 @@
+.intro-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.comic-dots-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(circle, rgba(226,54,54,0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro-title {
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.5) rotate(-5deg);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.intro-title.visible {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.comic-burst-bg {
+  background: var(--spidey-red);
+  padding: 15px 50px;
+  clip-path: polygon(
+    0% 20%, 5% 0%, 15% 15%, 25% 0%, 35% 10%, 50% 0%,
+    65% 10%, 75% 0%, 85% 15%, 95% 0%, 100% 20%,
+    100% 80%, 95% 100%, 85% 85%, 75% 100%, 65% 90%, 50% 100%,
+    35% 90%, 25% 100%, 15% 85%, 5% 100%, 0% 80%
+  );
+  position: relative;
+}
+
+.title-text {
+  font-family: var(--font-comic);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  color: var(--spidey-yellow);
+  text-shadow:
+    3px 3px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    0 0 20px rgba(245, 197, 24, 0.3);
+  letter-spacing: 4px;
+  display: block;
+}
+
+.subtitle-banner {
+  background: var(--spidey-blue);
+  color: var(--spidey-yellow);
+  font-family: var(--font-comic);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  padding: 8px 30px;
+  margin-top: -5px;
+  border: 3px solid #000;
+  box-shadow: var(--comic-shadow);
+  letter-spacing: 3px;
+  transform: rotate(-1deg);
+}
+
+.intro-content {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease 0.3s;
+}
+.intro-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.amogh-card {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(135deg, rgba(44, 94, 168, 0.2), rgba(226, 54, 54, 0.2));
+  border: 3px solid var(--spidey-red);
+  border-radius: 15px;
+  padding: 25px 35px;
+  box-shadow: var(--comic-shadow), 0 0 30px rgba(226, 54, 54, 0.2);
+  max-width: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.amogh-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 60px; height: 60px;
+  background: var(--spidey-yellow);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.photo-frame {
+  flex-shrink: 0;
+  width: 140px;
+  height: 170px;
+  border: 4px solid var(--spidey-yellow);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--comic-shadow-sm);
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  position: relative;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.photo-emoji {
+  font-size: 50px;
+}
+
+.photo-label {
+  font-family: var(--font-comic);
+  font-size: 1.2rem;
+  color: var(--spidey-yellow);
+  letter-spacing: 3px;
+}
+
+.photo-sublabel {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.4);
+  font-style: italic;
+}
+
+.amogh-info {
+  text-align: left;
+}
+
+.comic-text {
+  margin-bottom: 10px;
+}
+
+.name-highlight {
+  font-family: var(--font-comic);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  color: var(--spidey-yellow);
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 2px;
+  display: inline-block;
+  background: linear-gradient(transparent 60%, rgba(226, 54, 54, 0.4) 60%);
+}
+
+.intro-desc {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--spidey-white);
+  margin-bottom: 5px;
+}
+
+.intro-desc-small {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  font-style: italic;
+}
+
+.gbot-intro {
+  max-width: 650px;
+  width: 100%;
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.6s ease;
+}
+.gbot-intro.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.gbot-bubble {
+  display: flex;
+  gap: 15px;
+  background: rgba(10, 10, 10, 0.8);
+  border: 2px solid var(--spidey-blue);
+  border-radius: 15px;
+  padding: 20px;
+  position: relative;
+  box-shadow: 0 0 20px rgba(44, 94, 168, 0.3);
+}
+
+.gbot-bubble::before {
+  content: '💬';
+  position: absolute;
+  top: -12px;
+  left: 30px;
+  font-size: 1.2rem;
+}
+
+.gbot-avatar {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  background: var(--spidey-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  border: 2px solid var(--spidey-yellow);
+  animation: float 3s ease-in-out infinite;
+}
+
+.gbot-name {
+  font-family: var(--font-comic);
+  font-size: 1.3rem;
+  color: var(--spidey-yellow);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.gbot-tag {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0;
+}
+
+.gbot-text {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.9);
+}
+
+.g-geek { color: #4CAF50; font-weight: 700; }
+.g-gamer { color: #2196F3; font-weight: 700; }
+.g-gooner { color: #FF9800; font-weight: 700; }
+
+.start-btn {
+  font-family: var(--font-comic);
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  padding: 15px 50px;
+  background: var(--spidey-red);
+  color: var(--spidey-yellow);
+  border: 3px solid #000;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: var(--comic-shadow);
+  letter-spacing: 3px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  text-shadow: 2px 2px 0 #000;
+  margin-top: 10px;
+}
+
+.start-btn:hover {
+  transform: translateY(-3px) rotate(1deg);
+  box-shadow: 6px 6px 0 #000;
+  background: #c62828;
+}
+
+.start-btn:active {
+  transform: translateY(0);
+  box-shadow: 2px 2px 0 #000;
+}
+
+.btn-comic-lines {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.05) 10px,
+    rgba(0,0,0,0.05) 20px
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .amogh-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  .amogh-info {
+    text-align: center;
+  }
+  .gbot-bubble {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
